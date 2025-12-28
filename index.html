@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EduLearn Coaching Institute</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== ROOT ===== */
+:root{
+  --primary:#2563eb;
+  --secondary:#1e40af;
+  --bg:#f1f5f9;
+  --glass:rgba(255,255,255,0.65);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#e0f2fe,#f8fafc);
+  color:#1e293b;
+}
+
+/* ===== HEADER ===== */
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  backdrop-filter:blur(10px);
+  background:rgba(255,255,255,0.7);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 50px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+header h1{
+  color:var(--primary);
+  font-weight:600;
+}
+
+nav a{
+  margin-left:25px;
+  text-decoration:none;
+  color:#334155;
+  font-weight:500;
+  position:relative;
+}
+
+nav a::after{
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:-5px;
+  width:0;
+  height:2px;
+  background:var(--primary);
+  transition:0.3s;
+}
+
+nav a:hover::after{
+  width:100%;
+}
+
+/* ===== HERO ===== */
+/* ===== HERO WITH CUSTOM BACKGROUND ===== */
+.hero {
+    min-height: 40vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+    color: white;
+
+    background: 
+      linear-gradient(
+        rgba(0, 0, 0, 0.6),
+        rgba(0, 0, 0, 0.6)
+      ),
+      url("https://bimbelmasukui.com/wp-content/uploads/2020/04/e-learning-with-blurred-city-abstract-lights-background.jpg") center/cover no-repeat;
+}
+
+
+.hero h1{
+  font-size:48px;
+  font-weight:600;
+}
+
+.hero p{
+  margin-top:10px;
+  font-size:18px;
+  opacity:0.95;
+}
+
+/* ===== SECTIONS ===== */
+section{
+  display:none;
+  padding:70px 20px;
+}
+
+section.active{
+  display:block;
+}
+
+.section-title{
+  text-align:center;
+  font-size:32px;
+  color:var(--secondary);
+  margin-bottom:40px;
+}
+
+/* ===== COURSES ===== */
+.courses{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.course{
+  background:var(--glass);
+  backdrop-filter:blur(12px);
+  border-radius:16px;
+  padding:30px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.15);
+  transition:0.4s;
+}
+
+.course:hover{
+  transform:translateY(-12px) scale(1.02);
+}
+
+.course h3{
+  color:var(--primary);
+  margin-bottom:10px;
+}
+
+/* ===== ABOUT ===== */
+.about-box{
+  max-width:900px;
+  margin:auto;
+  background:var(--glass);
+  backdrop-filter:blur(12px);
+  padding:40px;
+  border-radius:20px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.15);
+  font-size:17px;
+  line-height:1.7;
+}
+
+/* ===== CONTACT ===== */
+.contact-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:30px;
+  max-width:1000px;
+  margin:auto;
+}
+
+.contact-card,
+form{
+  background:var(--glass);
+  backdrop-filter:blur(12px);
+  border-radius:20px;
+  padding:35px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.15);
+}
+
+.contact-card p{
+  margin:15px 0;
+  font-size:16px;
+}
+
+input,textarea{
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  border-radius:10px;
+  border:none;
+  outline:none;
+  background:#f8fafc;
+}
+
+button{
+  margin-top:20px;
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(135deg,#2563eb,#1e40af);
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.03);
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:#020617;
+  color:#cbd5f5;
+  text-align:center;
+  padding:18px;
+  margin-top:50px;
+}
+
+/* ===== CHATBOT ===== */
+#chatIcon{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  background:linear-gradient(135deg,#2563eb,#1e40af);
+  color:white;
+  font-size:26px;
+  padding:16px;
+  border-radius:50%;
+  cursor:pointer;
+  box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+
+#chatbot{
+  position:fixed;
+  bottom:95px;
+  right:25px;
+  width:320px;
+  height:420px;
+  display:none;
+  flex-direction:column;
+  background:var(--glass);
+  backdrop-filter:blur(15px);
+  border-radius:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.35);
+}
+
+#chatHeader{
+  background:linear-gradient(135deg,#2563eb,#1e40af);
+  color:white;
+  padding:14px;
+  text-align:center;
+  border-radius:20px 20px 0 0;
+}
+
+#chatBody{
+  flex:1;
+  padding:10px;
+  overflow-y:auto;
+}
+
+#chatFooter{
+  display:flex;
+  gap:6px;
+  padding:10px;
+}
+
+#chatInput{
+  flex:1;
+  padding:8px;
+  border-radius:8px;
+  border:none;
+}
+
+#sendBtn{
+  background:#2563eb;
+  color:white;
+  border:none;
+  padding:8px 12px;
+  border-radius:8px;
+}
+
+.userMsg{text-align:right;margin:6px;}
+.botMsg{text-align:left;margin:6px;}
+
+.chatBtn{
+  margin:4px;
+  padding:6px 10px;
+  border:none;
+  border-radius:6px;
+  background:#1e40af;
+  color:white;
+  cursor:pointer;
+}
+
+/* ===== CHATBOT FIX ===== */
+#chatFooter{
+  display:flex;
+  gap:6px;
+}
+
+#chatInput{
+  flex:1;
+  padding:10px;
+  border-radius:8px;
+  border:none;
+  outline:none;
+}
+
+#sendBtn{
+  width:auto !important;   /* 🔥 OVERRIDES GLOBAL BUTTON */
+  margin-top:0 !important;
+  padding:8px 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>EduLearn Coaching Institute</h1>
+  <nav>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('about')">About</a>
+    <a onclick="showPage('contact')">Contact</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>Learn Today, Lead Tomorrow</h1>
+    <p>Future-ready skills with expert guidance</p>
+  </div>
+</div>
+
+<section id="home" class="active">
+  <h2 class="section-title">Our Courses</h2>
+  <div class="courses">
+    <div class="course"><h3>Java Full Stack</h3><p>Complete backend + frontend mastery.</p></div>
+    <div class="course"><h3>Python Programming</h3><p>From basics to real-world projects.</p></div>
+    <div class="course"><h3>Web Development</h3><p>HTML, CSS, JS & modern UI design.</p></div>
+  </div> 
+</section>
+
+<section id="about">
+  <h2 class="section-title">About EduLearn</h2>
+
+  <div class="about-box">
+    <p>
+      <strong>Welcome to EduLearn</strong>, a learning platform created to make
+      education simple, engaging, and accessible for everyone.
+    </p>
+
+    <p>
+      Our goal is to help students build strong knowledge and practical skills
+      through clear explanations, real-world examples, and interactive learning
+      resources. We believe learning should be easy to understand, enjoyable,
+      and useful in real life.
+    </p>
+
+    <h3 style="margin-top:25px;color:#2563eb;">What We Offer</h3>
+    <ul style="margin-top:15px;padding-left:20px;line-height:1.8;">
+      <li>Easy-to-follow lessons</li>
+      <li>Practice exercises and quizzes</li>
+      <li>Beginner-friendly explanations</li>
+      <li>Learning content for school subjects and technical skills</li>
+    </ul>
+
+    <h3 style="margin-top:25px;color:#2563eb;">Our Mission</h3>
+    <p>
+      Our mission is to support learners in growing their confidence,
+      improving their understanding, and achieving their academic and
+      career goals at their own pace.
+    </p>
+
+    <h3 style="margin-top:25px;color:#2563eb;">Our Vision</h3>
+    <p>
+      We aim to create a positive learning environment where curiosity is
+      encouraged and every learner feels supported throughout their journey.
+    </p>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contact Us</h2>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <p>📍 Pune, Maharashtra</p>
+      <p>📞 +91 98765 43210</p>
+      <p>✉ edulearn@gmail.com</p>
+    </div>
+
+    <form onsubmit="submitForm(event)">
+      <input placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" required></textarea>
+      <button>Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>© 2025 EduLearn Coaching Institute</footer>
+
+<script>
+function showPage(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function submitForm(e){
+  e.preventDefault();
+  alert("Message sent successfully!");
+}
+
+/* ===== CHATBOT ===== */
+document.addEventListener("DOMContentLoaded",()=>{
+
+  document.body.insertAdjacentHTML("beforeend",`
+    <div id="chatbot">
+      <div id="chatHeader">EduLearn Bot 💬</div>
+      <div id="chatBody"></div>
+      <div id="chatFooter">
+        <input id="chatInput" type="text" placeholder="Type your message..." />
+        <button id="sendBtn">Send</button>
+      </div>
+    </div>
+    <div id="chatIcon">💬</div>
+  `);
+
+  const icon = document.getElementById("chatIcon");
+  const bot = document.getElementById("chatbot");
+  const body = document.getElementById("chatBody");
+  const input = document.getElementById("chatInput");
+  const sendBtn = document.getElementById("sendBtn");
+
+  /* Toggle chatbot */
+  icon.onclick = () => {
+    bot.style.display = bot.style.display === "flex" ? "none" : "flex";
+  };
+
+  /* Add message */
+  function add(sender, msg){
+    const d = document.createElement("div");
+    d.className = sender === "You" ? "userMsg" : "botMsg";
+    d.innerHTML = `<b>${sender}:</b> ${msg}`;
+    body.appendChild(d);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  /* Initial bot message */
+  add("Bot","Hi! Choose an option 👇");
+
+  ["Course","Admission","Contact"].forEach(t=>{
+    const b=document.createElement("button");
+    b.className="chatBtn";
+    b.innerText=t;
+    b.onclick=()=>reply(t.toLowerCase());
+    body.appendChild(b);
+  });
+
+  /* Bot reply logic */
+  function reply(msg){
+    add("You",msg);
+
+    setTimeout(()=>{
+      if(msg.includes("course"))
+        add("Bot","Java, Python & Web Development available.");
+      else if(msg.includes("admission"))
+        add("Bot","Admissions are open now!");
+      else if(msg.includes("contact"))
+        add("Bot","Call us at +91 98765 43210");
+      else
+        add("Bot","Sorry, I didn't understand. Please choose an option.");
+    },400);
+  }
+
+  /* SEND BUTTON CLICK */
+  sendBtn.onclick = () => {
+    if(input.value.trim() !== ""){
+      reply(input.value.toLowerCase());
+      input.value = "";
+    }
+  };
+
+  /* ENTER KEY SUPPORT */
+  input.addEventListener("keypress", e=>{
+    if(e.key === "Enter"){
+      sendBtn.click();
+    }
+  });
+
+});
+</script>
+
+</body>
+</html>
